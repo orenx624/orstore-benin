@@ -1,0 +1,23 @@
+name = "orstore-benin-api"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+
+# Base de données Cloudflare D1
+# Créer avec : npx wrangler d1 create orstore-db
+[[d1_databases]]
+binding = "DB"
+database_name = "orstore-db"
+database_id = "REMPLACER_PAR_VOTRE_DATABASE_ID"
+
+# Stockage d'images Cloudflare R2
+# Créer avec : npx wrangler r2 bucket create orstore-media
+[[r2_buckets]]
+binding = "MEDIA"
+bucket_name = "orstore-media"
+
+[vars]
+CORS_ORIGIN = "*"
+# Définir en secret avec :
+# npx wrangler secret put JWT_SECRET
+# npx wrangler secret put ADMIN_EMAIL
+# npx wrangler secret put ADMIN_PASSWORD
